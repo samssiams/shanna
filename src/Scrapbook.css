@@ -8,27 +8,27 @@ html {
 }
 
 .scrapbook {
-    --ink: #3b2b2b;
-    --ink-soft: #6b5549;
-    --paper: #fffaf0;
-    --paper-deep: #fdf2df;
-    --cream: #fdf6e8;
-    --rose: #e98a94;
-    --rose-deep: #b45a67;
-    --wine: #8b0000;
-    --gold: #d9b36c;
-    --line: rgba(120, 90, 70, 0.2);
+    --ink: #49364b;
+    --ink-soft: #806b7e;
+    --paper: #fffaf7;
+    --paper-deep: #fff0e7;
+    --cream: #fff3f1;
+    --rose: #f6b5c9;
+    --rose-deep: #e26f90;
+    --wine: #a04769;
+    --gold: #f1c978;
+    --line: rgba(140, 93, 113, 0.2);
 
     position: relative;
     min-height: 100vh;
     overflow-x: hidden;
     color: var(--ink);
-    background-color: #fdf5e6;
+    background-color: #fff3f1;
     background-image:
-        radial-gradient(circle at 8% 4%, rgba(233, 138, 148, 0.22), transparent 26rem),
-        radial-gradient(circle at 92% 18%, rgba(217, 179, 108, 0.2), transparent 24rem),
-        radial-gradient(circle at 50% 92%, rgba(180, 90, 103, 0.14), transparent 30rem),
-        linear-gradient(0deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.1));
+        radial-gradient(circle at 8% 4%, rgba(246, 181, 201, 0.3), transparent 26rem),
+        radial-gradient(circle at 92% 18%, rgba(201, 190, 233, 0.24), transparent 24rem),
+        radial-gradient(circle at 50% 92%, rgba(255, 225, 157, 0.2), transparent 30rem),
+        linear-gradient(0deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.1));
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
@@ -956,11 +956,11 @@ html {
 @keyframes jar-heart-float {
   0%, 100% {
     translate: 0 0;
-    rotate: -5deg;
+    rotate: -2deg;
   }
   50% {
-    translate: 2px -8px;
-    rotate: 5deg;
+    translate: 1px -3px;
+    rotate: 2deg;
   }
 }
 
@@ -992,6 +992,35 @@ html {
   .wish-jar__glow {
     animation: none;
   }
+}
+
+/* Bring the scrapbook back to a cheerful handmade birthday feel. */
+.scrapbook-title span { color:#806b7e; font-family:Coiny,"Arial Rounded MT Bold",sans-serif; letter-spacing:.025em; }
+.scrapbook-title em { color:#e26f90; font-family:"Dancing Script",cursive; letter-spacing:0; text-shadow:2px 3px 0 rgba(246,181,201,.3); }
+.scrapbook-eyebrow,.scrapbook-bar__note { color:#9b6077; font-family:Sriracha,cursive; font-size:.9rem; letter-spacing:.03em; text-transform:none; }
+.scrapbook-back { border-color:#e8afc1; background:#fffdfa; color:#684a5d; box-shadow:3px 3px 0 rgba(226,111,144,.2); }
+.scrapbook-nav__link { border-color:#efc6d2; background:rgba(255,255,255,.75); color:#734f64; }
+.memory-card,.timeline-card,.reason-card,.wish-panel,.sticker-tile { border-color:rgba(208,155,174,.35); border-radius:16px; box-shadow:0 7px 0 rgba(235,185,199,.18),0 13px 30px rgba(100,66,85,.07); }
+.memory-card { background:#fffdfa; }
+.memory-date,.timeline-date { color:#df6e8e; font-family:Sriracha,cursive; }
+.memory-card h3,.timeline-card h3 { color:#49364b; font-family:Coiny,"Arial Rounded MT Bold",sans-serif; font-size:1.15rem; font-weight:400; }
+.scrapbook-image-placeholder { border:2px dashed #e7a8bb; border-radius:12px; background:linear-gradient(145deg,#fffaf5,#ffe2e6); color:#986b7a; font-family:Sriracha,cursive; }
+.scrapbook-image-placeholder > span { border-color:#e4a0b5; background:#fff8f5; color:#e56c8e; }
+.scrapbook-hero__collage > .scrapbook-image-placeholder { border-color:#fffaf5; outline:2px dashed #e9a9ba; outline-offset:7px; }
+.scrapbook-hero__collage > .scrapbook-cover-image { border-color:#fffaf5; outline:2px dashed #e9a9ba; outline-offset:7px; }
+.wish-button { background:#f06f91; }
+.scrapbook-footer { border-color:rgba(201,151,169,.35); }
+.scrapbook-footer p,.scrapbook-footer__link { color:#9b6077; font-family:Sriracha,cursive; }
+.reason-card { opacity:1; animation:reason-card-arrive .48s cubic-bezier(.2,.75,.25,1) var(--delay,0ms) both; }
+.wish-jar { animation-duration:8s; }
+.wish-jar__heart { animation-duration:5s; opacity:.82; }
+.wish-jar__heart.is-spent { opacity:0; scale:.12; transition:opacity .35s ease,scale .35s ease; }
+.wish-jar__sparkle { animation-duration:3s; }
+.wish-button:disabled { cursor:default; opacity:.72; filter:saturate(.65); box-shadow:none; }
+
+@keyframes reason-card-arrive {
+    from { opacity:0; translate:0 12px; }
+    to { opacity:1; translate:0 0; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1086,16 +1115,62 @@ html {
 
 .scrapbook [data-reveal] {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(18px);
     transition:
-        opacity 0.75s ease,
-        transform 0.75s cubic-bezier(0.2, 0.8, 0.3, 1);
+        opacity 0.48s ease,
+        transform 0.48s cubic-bezier(0.2, 0.75, 0.25, 1);
     transition-delay: var(--delay, 0ms);
 }
 
 .scrapbook [data-reveal].is-visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+.scrapbook-image-placeholder {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:.55rem;
+    width:100%;
+    height:100%;
+    min-height:220px;
+    border:1px dashed rgba(59,43,43,.28);
+    background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(233,220,199,.6));
+    color:#776a5f;
+    text-align:center;
+    font-family:Inter,system-ui,sans-serif;
+}
+
+.scrapbook-image-placeholder > span {
+    display:grid;
+    place-items:center;
+    width:38px;
+    height:38px;
+    border:1px solid rgba(59,43,43,.22);
+    border-radius:50%;
+    color:var(--rose-deep);
+    font-size:1.4rem;
+    font-weight:400;
+}
+
+.scrapbook-image-placeholder strong { font-size:.76rem; }
+.scrapbook-image-placeholder small { color:#8b7d70; font-size:.68rem; }
+.scrapbook-image-placeholder--small { min-height:112px; border-radius:8px; }
+.scrapbook-hero__collage { display:grid; place-items:center; }
+.scrapbook-hero__collage > .scrapbook-image-placeholder { width:min(80%,380px); height:auto; aspect-ratio:4 / 5; min-height:0; border:8px solid rgba(255,255,255,.75); border-radius:48% 48% 18px 18px; box-shadow:0 18px 45px rgba(59,43,43,.12); }
+.scrapbook-hero__collage > .scrapbook-cover-image { width:min(80%,380px); aspect-ratio:4 / 5; border:8px solid rgba(255,255,255,.75); border-radius:48% 48% 18px 18px; object-fit:cover; box-shadow:0 18px 45px rgba(59,43,43,.12); }
+.scrapbook-hero__collage .hero-scribble { top:auto; right:0; bottom:13%; }
+.sticker-tile .scrapbook-image-placeholder { height:112px; min-height:112px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .scrapbook *, .scrapbook *::before, .scrapbook *::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+    }
 }
 
 @keyframes scrapbookDraw {
@@ -1124,7 +1199,7 @@ html {
     }
 
     50% {
-        transform: translateY(-9px) rotate(1deg);
+        transform: translateY(-4px) rotate(0.6deg);
     }
 }
 
@@ -1136,19 +1211,19 @@ html {
     }
 
     20% {
-        transform: translateX(-6px) rotate(-2deg);
+        transform: translateX(-3px) rotate(-1deg);
     }
 
     40% {
-        transform: translateX(6px) rotate(2deg);
+        transform: translateX(3px) rotate(1deg);
     }
 
     60% {
-        transform: translateX(-4px) rotate(-1.5deg);
+        transform: translateX(-2px) rotate(-0.5deg);
     }
 
     80% {
-        transform: translateX(4px) rotate(1.5deg);
+        transform: translateX(2px) rotate(0.5deg);
     }
 }
 

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import confetti from 'canvas-confetti'
 import { memories, person, reasons, scrapbook, timeline, wishes } from '../data/siteData'
 import '../Scrapbook.css'
 
@@ -18,15 +17,6 @@ const TAPE = [
   '/stickers/tape-7.webp',
 ]
 
-const MEMORY_STICKERS = [
-  '/stickers/sticker-4.webp',
-  '/stickers/sticker-2.webp',
-  '/stickers/sticker-1.webp',
-  '/stickers/sticker-5.webp',
-  '/stickers/sticker-6.webp',
-  '/stickers/sticker-3.webp',
-]
-
 const TIMELINE_STICKERS = [
   '/stickers/sticker-6.webp',
   '/stickers/sticker-5.webp',
@@ -39,14 +29,14 @@ const MEMORY_ROTATIONS = [-3, 2.4, -1.6, 3, -2.2, 1.8]
 const STICKER_ROTATIONS = [-6, 4, -3, 6, -5, 3, -2, 5]
 
 const STICKER_WALL = [
-  { src: '/stickers/sticker-1.webp', caption: 'A rose for you' },
-  { src: '/stickers/sticker-2.webp', caption: 'One gold star' },
-  { src: '/stickers/sticker-3.webp', caption: 'Pressed flowers' },
-  { src: '/stickers/sticker-4.webp', caption: 'Paper heart' },
-  { src: '/stickers/sticker-5.webp', caption: 'A blue butterfly' },
-  { src: '/stickers/sticker-6.webp', caption: 'Lavender, just because' },
-  { src: '/stickers/cat-hugging.webp', caption: 'The two of us' },
-  { src: '/stickers/cat-glasses.webp', caption: 'Main-character energy' },
+  { image: null, caption: 'A favorite photo' },
+  { image: null, caption: 'A little keepsake' },
+  { image: null, caption: 'A moment to remember' },
+  { image: null, caption: 'Something that makes you smile' },
+  { image: null, caption: 'A day worth keeping' },
+  { image: null, caption: 'One for the memory book' },
+  { image: null, caption: 'A favorite place' },
+  { image: null, caption: 'A tiny piece of your story' },
 ]
 
 const NAV_ITEMS = [
@@ -143,8 +133,8 @@ const SectionHeading = ({ id, kicker, title, subtitle }) => (
 )
 
 
-const WishJar = () => (
-  <svg className="wish-jar__svg" viewBox="0 0 220 300" role="img" aria-label="A glass jar full of birthday wishes">
+const WishJar = ({ remainingWishes }) => (
+  <svg className="wish-jar__svg" viewBox="0 0 220 300" role="img" aria-label={`A glass jar with ${remainingWishes} wishes left`}>
     <defs>
       <linearGradient id="jarGlass" x1="0" x2="1">
         <stop offset="0" stopColor="#ffffff" stopOpacity="0.85" />
@@ -175,18 +165,18 @@ const WishJar = () => (
     <g clipPath="url(#jarClip)">
       {/* Floating hearts */}
       {[
-        [72, 200, "#e98a94", "0s"],
-        [104, 236, "#d9b36c", "-1.1s"],
-        [138, 196, "#b45a67", "-2.3s"],
-        [86, 152, "#c98fa8", "-0.6s"],
-        [134, 140, "#e98a94", "-1.7s"],
-        [110, 112, "#d9b36c", "-2.8s"],
-        [148, 232, "#f1f0c3", "-0.3s"],
-        [78, 250, "#fff6e5", "-1.4s"],
+        [76, 208, "#e98a94", "0s"],
+        [137, 207, "#c98fa8", "-1.3s"],
+        [92, 158, "#d9b36c", "-0.6s"],
+        [133, 128, "#e98a94", "-1.8s"],
+        [104, 236, "#d9b36c", "-0.9s"],
+        [86, 183, "#b45a67", "-2s"],
+        [148, 232, "#f1b4c3", "-0.3s"],
+        [78, 250, "#c3a5dc", "-1.5s"],
       ].map(([x, y, color, delay], i) => (
         <g
           key={i}
-          className="wish-jar__heart"
+          className={`wish-jar__heart${i >= remainingWishes ? ' is-spent' : ''}`}
           style={{ "--d": delay, "--i": i }}
           transform={`translate(${x} ${y})`}
         >
@@ -249,6 +239,7 @@ const WishJar = () => (
 const Scrapbook = () => {
   const [flippedCards, setFlippedCards] = useState(() => new Set())
   const [wishIndex, setWishIndex] = useState(-1)
+  const [remainingWishes, setRemainingWishes] = useState(wishes.length)
   const [wishKey, setWishKey] = useState(0)
   const [jarShaking, setJarShaking] = useState(false)
   const shakeTimer = useRef(0)
@@ -283,7 +274,7 @@ const Scrapbook = () => {
   }
 
   const drawWish = () => {
-    if (wishes.length === 0) return
+    if (wishes.length === 0 || remainingWishes === 0) return
 
     let nextIndex = Math.floor(Math.random() * wishes.length)
     if (wishes.length > 1 && nextIndex === wishIndex) {
@@ -291,6 +282,7 @@ const Scrapbook = () => {
     }
 
     setWishIndex(nextIndex)
+    setRemainingWishes((remaining) => Math.max(0, remaining - 1))
     setWishKey((key) => key + 1)
     setJarShaking(true)
     window.clearTimeout(shakeTimer.current)
@@ -299,7 +291,11 @@ const Scrapbook = () => {
     
   }
 
-  const wishButtonLabel = wishIndex === -1 ? SECTIONS.wishJar.button : SECTIONS.wishJar.buttonAgain
+  const wishButtonLabel = remainingWishes === 0
+    ? 'All wishes drawn'
+    : wishIndex === -1
+      ? SECTIONS.wishJar.button
+      : SECTIONS.wishJar.buttonAgain
 
   return (
     <main className="scrapbook">
@@ -333,21 +329,17 @@ const Scrapbook = () => {
           </nav>
         </div>
 
-        <div className="scrapbook-hero__collage" aria-hidden="true">
-          <svg className="hero-heart" viewBox="0 0 320 280">
-            <path
-              d="M160 252C96 204 24 146 24 86 24 46 55 18 92 18c28 0 51 15 68 42 17-27 40-42 68-42 37 0 68 28 68 68 0 60-72 118-136 166z"
-              pathLength="1"
-            />
-          </svg>
-          <div className="hero-photo">
-            <img src={person.photo} alt="" />
-          </div>
-          <img className="hero-tape" src={TAPE[0]} alt="" />
-          <img className="hero-sticker hero-sticker--rose" src="/stickers/sticker-1.webp" alt="" />
-          <img className="hero-sticker hero-sticker--cat" src="/stickers/cat-glasses.webp" alt="" />
-          <img className="hero-sticker hero-sticker--butterfly" src="/stickers/sticker-5.webp" alt="" />
-          <span className="hero-scribble">for you, always</span>
+        <div className="scrapbook-hero__collage">
+          {scrapbook.coverImage ? (
+            <img className="scrapbook-cover-image" src={scrapbook.coverImage} alt={`A favorite photo of ${person.name}`} />
+          ) : (
+            <div className="scrapbook-image-placeholder" role="img" aria-label="Add a scrapbook cover photo here">
+              <span aria-hidden="true">＋</span>
+              <strong>Add a cover photo</strong>
+              <small>Your favorite picture of Shanna</small>
+            </div>
+          )}
+          <span className="hero-scribble" aria-hidden="true">for you, always</span>
         </div>
       </header>
 
@@ -368,20 +360,16 @@ const Scrapbook = () => {
                 style={{ '--rotate': `${MEMORY_ROTATIONS[index % MEMORY_ROTATIONS.length]}deg` }}
               >
                 <img className="memory-tape" src={TAPE[index % TAPE.length]} alt="" aria-hidden="true" />
-                <img
-                  className="memory-sticker"
-                  src={MEMORY_STICKERS[index % MEMORY_STICKERS.length]}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                />
                 <div className="memory-photo">
-                  <img
-                    src={memory.image}
-                    alt={memory.imageAlt}
-                    style={{ objectFit: memory.imageFit }}
-                    loading="lazy"
-                  />
+                  {memory.image ? (
+                    <img src={memory.image} alt={memory.imageAlt} style={{ objectFit: memory.imageFit }} loading="lazy" />
+                  ) : (
+                    <div className="scrapbook-image-placeholder" role="img" aria-label={`Add a photo for ${memory.title}`}>
+                      <span aria-hidden="true">＋</span>
+                      <strong>Add photo</strong>
+                      <small>{memory.title}</small>
+                    </div>
+                  )}
                 </div>
                 <figcaption>
                   <span className="memory-date">{memory.date}</span>
@@ -446,7 +434,6 @@ const Scrapbook = () => {
               <div
                 className={`reason-card${isFlipped ? ' is-flipped' : ''}`}
                 key={reason.front}
-                data-reveal
                 style={{ '--delay': `${index * 60}ms` }}
               >
                 <button
@@ -481,12 +468,12 @@ const Scrapbook = () => {
         <span id="wish-jar" className="scrapbook-anchor" aria-hidden="true"></span>
         <SectionHeading id="wish-jar-title" {...SECTIONS.wishJar} />
 
-        <div className="wish-layout">
-          <div className={`wish-jar${jarShaking ? ' is-shaking' : ''}`} data-reveal aria-hidden="true">
-            <WishJar />
+        <div className="wish-layout" data-reveal>
+          <div className={`wish-jar${jarShaking ? ' is-shaking' : ''}`} aria-hidden="true">
+            <WishJar remainingWishes={remainingWishes} />
           </div>
 
-          <div className="wish-panel" data-reveal style={{ '--delay': '120ms' }}>
+          <div className="wish-panel">
             <span className="wish-panel__tape" aria-hidden="true">
               <img src={TAPE[3]} alt="" />
             </span>
@@ -500,11 +487,11 @@ const Scrapbook = () => {
               </p>
             )}
 
-            <button type="button" className="wish-button" onClick={drawWish} aria-label={SECTIONS.wishJar.ariaLabel}>
+            <button type="button" className="wish-button" onClick={drawWish} aria-label={SECTIONS.wishJar.ariaLabel} disabled={remainingWishes === 0}>
               {wishButtonLabel}
             </button>
 
-            <span className="wish-count">{wishes.length} little wishes inside</span>
+            <span className="wish-count" aria-live="polite">{remainingWishes} little {remainingWishes === 1 ? 'wish' : 'wishes'} left</span>
           </div>
         </div>
       </section>
@@ -517,10 +504,17 @@ const Scrapbook = () => {
           {STICKER_WALL.map((sticker, index) => (
             <figure
               className="sticker-tile"
-              key={sticker.src}
+              key={sticker.caption}
               style={{ '--rotate': `${STICKER_ROTATIONS[index % STICKER_ROTATIONS.length]}deg` }}
             >
-              <img src={sticker.src} alt="" loading="lazy" />
+              {sticker.image ? (
+                <img src={sticker.image} alt={sticker.caption} loading="lazy" />
+              ) : (
+                <div className="scrapbook-image-placeholder scrapbook-image-placeholder--small" role="img" aria-label={`Add image: ${sticker.caption}`}>
+                  <span aria-hidden="true">＋</span>
+                  <strong>Add image</strong>
+                </div>
+              )}
               <figcaption>{sticker.caption}</figcaption>
             </figure>
           ))}

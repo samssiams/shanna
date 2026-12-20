@@ -1,0 +1,14 @@
+.birthday-music { position:fixed; z-index:999; left:18px; bottom:17px; }
+.birthday-music--intro { z-index:10002; left:50%; bottom:62px; transform:translateX(-50%); }
+.birthday-music audio { display:none; }
+.birthday-music button { display:flex; align-items:center; gap:9px; max-width:min(290px,calc(100vw - 36px)); padding:8px 12px 8px 8px; border:1px solid #e9bfd0; border-radius:999px; background:rgba(255,253,250,.95); color:#765268; box-shadow:0 5px 0 rgba(218,162,183,.2),0 9px 22px rgba(91,62,81,.12); cursor:pointer; font-family:Sriracha,cursive; font-size:.76rem; transition:transform .22s ease,box-shadow .22s ease,background .22s ease; }
+.birthday-music button:hover { transform:translateY(-4px) rotate(-1deg); background:#fff; box-shadow:0 8px 0 rgba(218,162,183,.16),0 14px 25px rgba(91,62,81,.12); }
+.birthday-music--intro button:hover { transform:translateY(-3px) rotate(-1deg); }
+.birthday-music button:active { transform:translateY(1px) scale(.98); }
+.birthday-music button:focus-visible { outline:3px solid #a998d7; outline-offset:3px; }
+.birthday-music__record { display:grid; width:30px; height:30px; flex:0 0 30px; place-items:center; border:3px solid #fff; border-radius:50%; background:radial-gradient(circle,#ffe4ac 0 16%,#49364b 18% 34%,#322638 36% 100%); color:#ffe4ac; font-family:Inter,sans-serif; font-size:.65rem; box-shadow:0 0 0 1px #745a70; }
+.birthday-music__record.is-spinning { animation:record-spin 3s linear infinite; }
+.birthday-music__toggle { display:grid; width:22px; height:22px; flex:0 0 22px; place-items:center; border-radius:50%; background:#ffe5ec; color:#d85c7d; font-family:Inter,sans-serif; font-size:.58rem; }
+@keyframes record-spin { to { transform:rotate(360deg); } }
+@media(max-width:600px) { .birthday-music { left:12px; bottom:12px; } .birthday-music--intro { left:50%; bottom:57px; } .birthday-music button { gap:7px; padding:6px 9px 6px 6px; font-size:.69rem; } .birthday-music__record { width:27px; height:27px; flex-basis:27px; } }
+@media(prefers-reduced-motion:reduce) { .birthday-music__record.is-spinning { animation:none; } }

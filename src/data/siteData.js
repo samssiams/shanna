@@ -9,7 +9,7 @@
  *
  *  Quick checklist when reusing this for someone else:
  *   1. Update `person` and `sender`.
- *   2. Replace the photo in `src/assets/orihime.jpg` (or change `person.photo`).
+ *   2. Add or update photos in the memories section below if desired.
  *   3. Rewrite `littleLetter`, `bigLetter` and `loveNotes`.
  *   4. Edit `memories`, `timeline`, `reasons` and `wishes`.
  *   5. Optionally change `scrapbook.title` and `scrapbook.intro`.
@@ -19,27 +19,22 @@
  * ============================================================================
  */
 
-import portrait from '../assets/orihime.jpg';
 import stamp from '../assets/love.png';
-import heartLetter from '../assets/heart_letter.png';
-import mewmew from '../assets/mewmew.gif';
 
 /* ---------------------------------------------------------------------------
  * 1. The people
  * ------------------------------------------------------------------------ */
 
 export const person = {
-  name: 'Trisha',
-  shortName: 'Trish',
+  name: 'Shanna',
+  shortName: 'Shanna',
   age: 18,
-  birthday: '19 November',
-  photo: portrait,
-  photoAlt: 'A portrait of Trisha',
+  birthday: 'January 10',
 };
 
 export const sender = {
-  name: 'Rexon',
-  signature: 'Your Best Friend, Rexon',
+  name: 'us',
+  signature: 'From all of us, with love',
 };
 
 /* ---------------------------------------------------------------------------
@@ -48,7 +43,7 @@ export const sender = {
 
 export const littleLetter = {
   from: 'Rajib',
-  date: '19 · 11 · 2026',
+  date: '10 · 01 · 2027',
   greeting: `My dearest ${person.name},`,
   paragraphs: [
     'Happy 18th birthday! I hope this little letter finds you smiling in that way that makes every room feel warmer.',
@@ -67,7 +62,7 @@ export const littleLetter = {
 export const bigLetter = {
   coverTo: `Dear ${person.name}`,
   coverTitle: 'Happy Birthday!',
-  coverSubtitle: 'A purr-fect message just for you... 💌',
+  coverSubtitle: 'A purrfect message just for you... 💌',
   heading: 'To You!',
   paragraphs: [
     `Happy Birthday, ${person.name} ❤️`,
@@ -114,48 +109,48 @@ export const memories = [
     title: 'The first hello',
     date: 'Where it all began',
     caption: 'A simple hello that quietly turned into the best part of my days.',
-    image: person.photo,
-    imageAlt: person.photoAlt,
+    image: null,
+    imageAlt: 'Photo placeholder',
     imageFit: 'cover',
   },
   {
-    title: 'Late-night talks',
+    title: 'Late night talks',
     date: '2 a.m. club',
     caption: 'Conversations that never felt long enough, even when the sun came up.',
-    image: mewmew,
-    imageAlt: 'A tiny cat holding a heart',
+    image: null,
+    imageAlt: 'Photo placeholder',
     imageFit: 'contain',
   },
   {
     title: 'You + me',
     date: 'Our favourite equation',
     caption: 'Two little cats, one very big feeling. It has always been us.',
-    image: '/stickers/cat-hugging.webp',
-    imageAlt: 'Two kittens hugging',
+    image: null,
+    imageAlt: 'Photo placeholder',
     imageFit: 'contain',
   },
   {
     title: 'Flowers for you',
     date: 'Just because',
     caption: 'A tiny bouquet for the girl who makes absolutely everything bloom.',
-    image: '/stickers/sticker-3.webp',
-    imageAlt: 'Pressed flower bouquet sticker',
+    image: null,
+    imageAlt: 'Photo placeholder',
     imageFit: 'contain',
   },
   {
     title: 'The little things',
     date: 'Kept on purpose',
     caption: 'Songs, screenshots, inside jokes, and moments I kept because they were ours.',
-    image: heartLetter,
-    imageAlt: 'A fabric heart with a stitched arrow',
+    image: null,
+    imageAlt: 'Photo placeholder',
     imageFit: 'cover',
   },
   {
-    title: 'Your main-character era',
+    title: 'Your main character era',
     date: `Turning ${person.age}`,
     caption: 'Glasses on, peace sign up, absolutely unstoppable. The world is yours.',
-    image: '/stickers/cat-glasses.webp',
-    imageAlt: 'A cat wearing glasses and a bow',
+    image: null,
+    imageAlt: 'Photo placeholder',
     imageFit: 'contain',
   },
 ];
@@ -177,7 +172,7 @@ export const timeline = [
   },
   {
     date: 'Somewhere in between',
-    title: 'The late-night calls',
+    title: 'The late night calls',
     text: 'Sleepy voices, silly stories, and promises to talk tomorrow. Somehow, midnight became my favourite time zone.',
   },
   {
@@ -187,7 +182,7 @@ export const timeline = [
   },
   {
     date: person.birthday,
-    title: `Today — your ${person.age}th birthday`,
+    title: 'Today is your birthday',
     text: 'And here we are: celebrating you, the person who made all of these little moments add up to something beautiful.',
     highlight: true,
   },
@@ -241,6 +236,7 @@ export const wishes = [
 
 export const scrapbook = {
   title: 'Our Scrapbook',
+  coverImage: null,
   intro:
     'Some people are made of moments. This is a handful of mine with you — the memories, the tiny milestones, the wishes, and the stickers I could not resist.',
   footer: 'Made with love, a little bit of code, and far too many stickers.',

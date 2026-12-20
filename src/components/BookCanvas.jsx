@@ -91,11 +91,6 @@ const BookCanvas = ({ active, setActive }) => {
             <p className="cover-subtitle">{bigLetter.coverSubtitle}</p>
           </div>
 
-          {/* Photo frame */}
-          <div className="userImg">
-            <img src={person.photo} alt={person.photoAlt} />
-          </div>
-
           {/* Decorations */}
           <div className="hello-kitty-bow-pattern" />
           <div className="card1-decoration-sparkle" />

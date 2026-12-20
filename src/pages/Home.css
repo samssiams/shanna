@@ -1,0 +1,187 @@
+.birthday-home {
+  --ink:#49364b;
+  --ink-soft:#806b7e;
+  --pink:#f06f91;
+  --pink-deep:#d85779;
+  --lilac:#f2ebff;
+  --paper:#fff3f1;
+  min-height:100vh;
+  overflow:hidden;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(223,153,174,.2) 1px,transparent 1.5px),radial-gradient(ellipse at 17% 5%,rgba(255,255,255,.92),transparent 36rem),radial-gradient(ellipse at 86% 42%,rgba(230,221,255,.52),transparent 34rem);
+  background-size:23px 23px,auto,auto;
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+}
+
+.birthday-stage {
+  position:relative;
+  display:grid;
+  min-height:min(850px,100svh);
+  place-items:center;
+  padding:50px 24px 100px;
+  overflow:hidden;
+  isolation:isolate;
+}
+.birthday-stage::before,.birthday-stage::after { content:""; position:absolute; z-index:-1; border:1px dashed rgba(232,151,177,.33); border-radius:50%; pointer-events:none; }
+.birthday-stage::before { width:min(78vw,880px); aspect-ratio:1; animation:orbit-sway 50s linear infinite; }
+.birthday-stage::after { width:min(67vw,740px); aspect-ratio:1; border-color:rgba(196,174,227,.24); animation:orbit-sway 64s linear infinite reverse; }
+
+.stage-confetti { position:absolute; inset:0; pointer-events:none; }
+.stage-confetti span { position:absolute; color:#e97d9c; font-family:Georgia,serif; font-size:1.5rem; animation:confetti-drift 4s ease-in-out infinite; }
+.stage-confetti span:nth-child(1) { top:13%; left:13%; color:#e99ab0; font-size:2rem; animation-delay:-1.2s; }
+.stage-confetti span:nth-child(2) { top:22%; right:17%; color:#edb84d; animation-delay:-2s; }
+.stage-confetti span:nth-child(3) { bottom:19%; left:15%; color:#e97d9c; font-size:2.1rem; animation-delay:-.5s; }
+.stage-confetti span:nth-child(4) { top:57%; right:12%; color:#a998d7; font-size:1.9rem; animation-delay:-2.7s; }
+.stage-confetti span:nth-child(5) { top:9%; right:36%; color:#edb84d; animation-delay:-1.8s; }
+.stage-confetti span:nth-child(6) { bottom:14%; right:27%; color:#e99ab0; animation-delay:-3s; }
+.stage-postmark { position:absolute; top:11%; left:max(24px,calc((100vw - 1120px)/2)); display:grid; place-content:center; width:82px; height:82px; border:1px dashed #e891aa; border-radius:50%; color:#b76c84; font-family:Sriracha,cursive; font-size:.57rem; line-height:1.1; text-align:center; transform:rotate(-13deg); animation:stamp-pop .7s .25s both; }
+.stage-postmark b { color:#e26f90; font-family:Georgia,serif; font-size:1.1rem; }
+.stage-side-note { position:absolute; left:5%; bottom:27%; color:#9c7790; font-family:"Dancing Script",cursive; font-size:1.5rem; line-height:1.03; transform:rotate(-9deg); }
+
+.birthday-card {
+  position:relative;
+  z-index:1;
+  width:min(760px,calc(100% - 280px));
+  min-height:525px;
+  padding:62px clamp(24px,5vw,70px) 30px;
+  border:1px solid #f1d5d9;
+  border-radius:8px 20px 10px 18px;
+  background:linear-gradient(115deg,rgba(255,255,255,.97),rgba(255,250,246,.96));
+  box-shadow:0 18px 0 rgba(229,178,193,.16),0 30px 70px rgba(145,87,112,.14);
+  text-align:center;
+  transform:rotate(-1.1deg);
+  animation:card-arrive .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.birthday-card::before { content:""; position:absolute; inset:10px; border:1px solid rgba(242,191,205,.5); border-radius:5px 15px 6px 13px; pointer-events:none; }
+.birthday-card__tape { position:absolute; top:-13px; left:50%; width:104px; height:29px; border:1px solid rgba(235,191,161,.55); background:rgba(255,224,174,.72); transform:translateX(-50%) rotate(2deg); box-shadow:0 2px 4px rgba(94,63,70,.07); }
+.birthday-card__eyebrow { position:relative; margin:0 0 13px; color:#a05d78; font-family:Sriracha,cursive; font-size:.95rem; }
+.birthday-card__eyebrow span { padding:0 6px; color:#e9a9ba; }
+.birthday-card h1 { position:relative; margin:0; color:var(--ink); font-family:Coiny,"Arial Rounded MT Bold",sans-serif; font-size:clamp(3.1rem,6vw,5.8rem); font-weight:400; line-height:.95; letter-spacing:-.035em; }
+.birthday-card h1 em { display:inline-block; color:#ed6f91; font-family:"Dancing Script",cursive; font-size:1.16em; font-weight:700; letter-spacing:-.045em; transform:rotate(-3deg); }
+.title-heart { display:inline-block; margin-left:10px; color:#f1a6bc; font-family:Georgia,serif; font-size:.36em; vertical-align:top; animation:heart-pop 2.5s ease-in-out infinite; }
+.birthday-card__message { max-width:450px; margin:20px auto 17px; color:var(--ink-soft); font-size:.94rem; line-height:1.75; }
+.birthday-card__date { display:inline-flex; align-items:center; gap:9px; padding:7px 14px 7px 8px; border:1px solid #f0c7d1; border-radius:999px; background:#fff8f4; box-shadow:0 3px 0 rgba(221,158,177,.14); }
+.birthday-card__date > span { display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:#ffe4ac; color:#a96926; font-size:1.12rem; }
+.birthday-card__date small { color:#9b7888; font-family:Sriracha,cursive; font-size:.77rem; }
+.birthday-card__date strong { color:#e15e82; font-family:Coiny,sans-serif; font-size:.84rem; font-weight:400; }
+.birthday-card__actions { position:relative; display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:19px; }
+.keepsake-button { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:9px; padding:10px 16px; border:1px solid transparent; border-radius:999px; color:#fff; font-size:.73rem; font-weight:750; text-decoration:none; box-shadow:0 4px 0 rgba(102,68,85,.13); transition:transform .22s ease,box-shadow .22s ease,filter .22s ease; }
+.keepsake-button:hover,.keepsake-button:focus-visible { transform:translateY(-4px) rotate(-1deg); box-shadow:0 8px 0 rgba(102,68,85,.12); filter:saturate(1.1); }
+.keepsake-button:active { transform:translateY(1px) scale(.98); box-shadow:0 2px 0 rgba(102,68,85,.12); }
+.keepsake-button:focus-visible,.wish-button:focus-visible,.floating-scrapbook:focus-visible { outline:3px solid #a998d7; outline-offset:4px; }
+.keepsake-button--pink { background:#f06f91; box-shadow:0 4px 0 #d85779; }
+.keepsake-button--lilac { border-color:#decff1; background:#f2ebff; color:#604b79; box-shadow:0 4px 0 #d9caef; }
+.wish-button { position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px; margin-top:13px; padding:5px 10px; border:0; background:transparent; color:#a05d78; cursor:pointer; font-family:Sriracha,cursive; font-size:.79rem; transition:transform .2s ease,color .2s ease; }
+.wish-button:hover { color:#e15e82; transform:rotate(-2deg) scale(1.04); }
+.wish-button > span { color:#efb747; }
+.birthday-surprise { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .25s ease; }
+.birthday-surprise p { overflow:hidden; max-width:430px; margin:0 auto; color:#9b6077; font-family:"Dancing Script",cursive; font-size:1.28rem; line-height:1.35; }
+.birthday-surprise.is-open { grid-template-rows:1fr; opacity:1; }
+.birthday-surprise.is-open p { padding:4px 12px 8px; animation:wish-note-in .38s ease both; }
+
+.birthday-polaroid { position:absolute; z-index:2; top:clamp(72px,13vh,130px); right:max(28px,calc((100vw - 1180px)/2)); width:235px; margin:0; padding:11px 11px 36px; border:1px solid #f0dfd9; background:#fffdfa; box-shadow:0 12px 28px rgba(105,76,89,.17); transform:rotate(7deg); animation:photo-arrive .9s .18s cubic-bezier(.2,.8,.2,1) both; transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease; }
+.birthday-polaroid:hover { z-index:3; transform:rotate(1deg) translateY(-8px) scale(1.04); box-shadow:0 22px 42px rgba(105,76,89,.2); }
+.photo-placeholder { display:flex; min-height:180px; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:2px dashed #e7a8bb; border-radius:12px; background:linear-gradient(145deg,#fffaf5,#ffe2e6); color:#986b7a; text-align:center; font-family:Sriracha,cursive; font-size:.78rem; }
+.photo-placeholder__icon { display:grid; width:37px; height:37px; place-items:center; border:1px solid #e4a0b5; border-radius:50%; background:#fff8f5; color:#e56c8e; font-family:Inter,sans-serif; font-size:1.4rem; font-weight:400; transition:transform .3s ease; }
+.photo-placeholder:hover .photo-placeholder__icon { transform:rotate(90deg) scale(1.1); }
+.birthday-polaroid__photo { min-height:200px; border-radius:5px; }
+.birthday-polaroid figcaption { padding-top:8px; color:#916780; font-family:"Dancing Script",cursive; font-size:1.17rem; text-align:center; }
+.polaroid-sticker { position:absolute; top:-14px; right:-19px; display:grid; width:55px; height:55px; place-items:center; border:2px solid #fff; border-radius:50%; background:#ffe19d; color:#8a5d49; font-family:Sriracha,cursive; font-size:.68rem; transform:rotate(12deg); transition:transform .3s ease; }
+.birthday-polaroid:hover .polaroid-sticker { transform:rotate(0) scale(1.12); }
+.floating-scrapbook { position:absolute; z-index:2; right:max(28px,calc((100vw - 1160px)/2)); bottom:75px; display:flex; align-items:center; gap:8px; padding:9px 13px 9px 9px; border:1px solid #e4d5ee; border-radius:8px 12px 9px 11px; background:#f2ebff; color:#665176; box-shadow:0 5px 0 rgba(160,139,190,.18); font-family:Sriracha,cursive; font-size:.72rem; line-height:1.1; text-decoration:none; transform:rotate(3deg); transition:transform .25s ease,box-shadow .25s ease; }
+.floating-scrapbook:hover { transform:rotate(-2deg) translateY(-5px); box-shadow:0 10px 0 rgba(160,139,190,.14); }
+.floating-scrapbook__flower { display:grid; width:27px; height:27px; place-items:center; border-radius:50%; background:#fff; color:#e77596; font-size:1.1rem; transition:transform .5s ease; }
+.floating-scrapbook:hover .floating-scrapbook__flower { transform:rotate(75deg); }
+.floating-scrapbook__arrow { align-self:flex-start; font-family:Inter,sans-serif; font-size:.9rem; }
+.stage-signoff { position:absolute; bottom:32px; left:50%; color:#a78091; font-family:Sriracha,cursive; font-size:.78rem; transform:translateX(-50%) rotate(-2deg); }
+
+.keepsake-section { position:relative; max-width:1160px; margin:0 auto; padding:100px 34px 94px; }
+.keepsake-heading { position:relative; margin:0 auto 49px; text-align:center; }
+.keepsake-heading > p { margin:0 0 12px; color:#a05d78; font-family:Sriracha,cursive; font-size:.9rem; }
+.keepsake-heading h2 { margin:0; color:var(--ink); font-family:Coiny,"Arial Rounded MT Bold",sans-serif; font-size:clamp(2.5rem,5vw,4.4rem); font-weight:400; line-height:.95; letter-spacing:-.035em; }
+.keepsake-heading h2 em { color:#ed6f91; font-family:"Dancing Script",cursive; font-size:1.18em; font-weight:700; }
+.keepsake-heading__doodle { position:absolute; top:-30px; left:calc(50% - 220px); color:#ed9fb5; font-family:Georgia,serif; font-size:1.6rem; transform:rotate(-15deg); animation:heart-pop 2.5s ease-in-out infinite; }
+.keepsake-heading__note { position:absolute; right:8%; bottom:0; color:#aa8bc1; font-family:Sriracha,cursive; font-size:.78rem; transform:rotate(5deg); }
+.keepsake-scatter { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:26px; padding:10px 18px 24px; }
+.keepsake-card { position:relative; padding:12px 12px 18px; border:1px solid #f0d8dc; border-radius:5px 12px 8px 12px; background:#fffdfa; box-shadow:0 8px 0 rgba(229,178,193,.15),0 14px 28px rgba(118,76,97,.1); transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease; animation:keepsake-rise .65s cubic-bezier(.2,.8,.2,1) calc(var(--card-delay,0ms)) both; }
+.keepsake-card--1 { --card-delay:80ms; transform:rotate(-3deg) translateY(8px); }
+.keepsake-card--2 { --card-delay:190ms; transform:rotate(2deg) translateY(-7px); background:#fffaf0; }
+.keepsake-card--3 { --card-delay:300ms; transform:rotate(-1deg) translateY(13px); background:#faf7ff; }
+.keepsake-card:hover { z-index:1; transform:rotate(0) translateY(-8px) scale(1.025); box-shadow:0 16px 0 rgba(229,178,193,.13),0 24px 38px rgba(118,76,97,.15); }
+.keepsake-card__tape { position:absolute; z-index:2; top:-11px; left:calc(50% - 42px); width:84px; height:23px; background:rgba(255,221,165,.72); transform:rotate(-3deg); }
+.keepsake-card--2 .keepsake-card__tape { background:rgba(217,205,244,.72); transform:rotate(3deg); }
+.keepsake-card__photo { width:100%; height:190px; min-height:190px; border-radius:3px; }
+.keepsake-card__copy { padding:13px 5px 2px; }
+.keepsake-card__copy > span { color:#df6e8e; font-family:Sriracha,cursive; font-size:.75rem; }
+.keepsake-card__copy h3 { margin:4px 0 5px; color:var(--ink); font-family:Coiny,sans-serif; font-size:1.08rem; font-weight:400; }
+.keepsake-card__copy p { margin:0; color:var(--ink-soft); font-size:.78rem; line-height:1.55; }
+.keepsake-card__heart { position:absolute; right:18px; bottom:18px; color:#e88ba5; font-family:Georgia,serif; font-size:1.2rem; transition:transform .25s ease; }
+.keepsake-card:hover .keepsake-card__heart { transform:scale(1.25) rotate(10deg); }
+.full-scrapbook-link { display:table; margin:42px auto 0; padding:12px 20px; border:1px solid #efc6d2; border-radius:999px; background:#fffdfa; color:#9c5470; box-shadow:0 4px 0 rgba(221,158,177,.16); font-family:Sriracha,cursive; font-size:.85rem; text-decoration:none; transition:transform .22s ease,box-shadow .22s ease; }
+.full-scrapbook-link:hover { transform:translateY(-4px) rotate(-1deg); box-shadow:0 8px 0 rgba(221,158,177,.13); }
+.full-scrapbook-link span { padding-left:7px; }
+.birthday-footer { display:flex; align-items:center; justify-content:center; gap:10px; padding:23px 18px 30px; border-top:1px dashed rgba(201,151,169,.4); color:#a78091; font-family:Sriracha,cursive; font-size:.78rem; }
+.birthday-footer span { color:#e47b98; }
+
+@keyframes card-arrive { from { opacity:0; transform:translateY(24px) rotate(-2deg) scale(.98); } to { opacity:1; transform:translateY(0) rotate(-1.1deg) scale(1); } }
+@keyframes photo-arrive { from { opacity:0; transform:translateY(18px) rotate(0) scale(.9); } to { opacity:1; transform:rotate(7deg) scale(1); } }
+@keyframes stamp-pop { from { opacity:0; transform:translateY(8px) rotate(-25deg) scale(.7); } to { opacity:1; transform:rotate(-13deg) scale(1); } }
+@keyframes confetti-drift { 50% { transform:translateY(-9px) rotate(12deg); } }
+@keyframes orbit-sway { to { transform:rotate(360deg); } }
+@keyframes heart-pop { 50% { transform:scale(1.16) rotate(7deg); } }
+@keyframes wish-note-in { from { opacity:0; transform:translateY(7px) rotate(-2deg); } to { opacity:1; transform:translateY(0) rotate(0); } }
+@keyframes keepsake-rise { from { opacity:0; translate:0 18px; } to { opacity:1; translate:0 0; } }
+
+@media (max-width:1080px) {
+  .birthday-stage { min-height:unset; padding:65px 25px 80px; }
+  .birthday-card { width:min(760px,calc(100% - 220px)); }
+  .birthday-polaroid { right:20px; width:205px; }
+  .stage-side-note { left:2%; font-size:1.2rem; }
+  .floating-scrapbook { right:25px; bottom:54px; }
+}
+@media (max-width:1000px) {
+  .birthday-stage { display:flex; flex-direction:column; gap:0; padding:58px 22px 94px; }
+  .stage-side-note { position:relative; top:auto; right:auto; bottom:auto; left:auto; align-self:flex-end; margin:0 12px -12px 0; font-size:1rem; }
+  .birthday-card { width:min(670px,100%); min-height:0; padding:54px 28px 24px; }
+  .birthday-polaroid { position:relative; top:auto; right:auto; width:min(240px,65%); margin:-18px 0 0 34%; transform:rotate(6deg); }
+  .birthday-polaroid:hover { transform:rotate(1deg) translateY(-5px) scale(1.03); }
+  .birthday-card h1 { font-size:clamp(3rem,8.2vw,5rem); }
+  .stage-postmark { top:24px; left:24px; width:66px; height:66px; font-size:.48rem; }
+  .floating-scrapbook { right:24px; bottom:25px; }
+  .stage-signoff { bottom:31px; left:50%; transform:translateX(-50%) rotate(-2deg); }
+  .keepsake-section { padding:77px 24px 76px; }
+  .keepsake-scatter { gap:18px; padding-inline:5px; }
+  .keepsake-card__photo { height:155px; min-height:155px; }
+}
+@media (max-width:600px) {
+  .birthday-stage { padding:78px 18px 95px; }
+  .stage-postmark { top:15px; left:18px; }
+  .stage-side-note { top:auto; right:auto; margin-right:10px; font-size:1rem; }
+  .birthday-card { padding:48px 18px 20px; transform:rotate(-.5deg); }
+  .birthday-card__tape { width:82px; height:23px; }
+  .birthday-card__eyebrow { font-size:.8rem; }
+  .birthday-card h1 { font-size:clamp(2.8rem,12vw,4.3rem); }
+  .birthday-card__message { margin:16px auto 14px; font-size:.84rem; }
+  .birthday-card__actions { gap:8px; }
+  .keepsake-button { width:100%; min-height:43px; font-size:.72rem; }
+  .birthday-polaroid { width:min(215px,68%); margin:-13px 0 0 28%; }
+  .floating-scrapbook { right:18px; bottom:62px; font-size:.68rem; }
+  .stage-signoff { display:none; }
+  .stage-confetti span:nth-child(1) { left:6%; }.stage-confetti span:nth-child(4) { right:5%; }
+  .keepsake-section { padding:68px 22px 62px; }
+  .keepsake-heading { margin-bottom:32px; }
+  .keepsake-heading > p { max-width:260px; margin-inline:auto; font-size:.82rem; }
+  .keepsake-heading h2 { font-size:clamp(2.45rem,10vw,3.7rem); }
+  .keepsake-heading__doodle { left:7%; top:-24px; }
+  .keepsake-heading__note { right:4%; bottom:-27px; font-size:.7rem; }
+  .keepsake-scatter { grid-template-columns:1fr; gap:24px; padding:10px 8px; }
+  .keepsake-card { width:min(360px,100%); margin-inline:auto; }
+  .keepsake-card--1 { transform:rotate(-2deg); }.keepsake-card--2 { transform:rotate(2deg); }.keepsake-card--3 { transform:rotate(-1deg); }
+  .keepsake-card__photo { height:205px; min-height:205px; }
+  .full-scrapbook-link { margin-top:33px; font-size:.79rem; }
+  .birthday-footer { font-size:.7rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .birthday-home *, .birthday-home *::before, .birthday-home *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+}

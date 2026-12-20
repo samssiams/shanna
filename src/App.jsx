@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-import './App.css'
 import './LoveLetter.css'
-import './BookCanvas.css'
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router'
 import Layout from './layout/Layout'
 import Home from './pages/Home'
@@ -9,12 +7,11 @@ import LoveLetter from './pages/LoveLetter'
 import Scrapbook from './pages/Scrapbook'
 import Test from './pages/Test'
 import OpeningAnimation from './components/OpeningAnimation'
+import BirthdayMusic from './components/BirthdayMusic'
 
-// Fixed presentation timings — not personal data, so they stay out of siteData.js.
 const OPENING_TIMINGS = {
-  animateOutAtMs: 8400,
-  showContentAtMs: 8600,
-  hideLoaderAtMs: 9000,
+  animateOutAtMs: 9550,
+  showContentAtMs: 10000,
 }
 
 const router = createBrowserRouter(createRoutesFromElements(
@@ -32,25 +29,15 @@ const App = () => {
   const [animateOut, setAnimateOut] = useState(false)
 
   useEffect(() => {
-    let timers = []
-
-    const startLoader = () => {
-      timers = [
-        window.setTimeout(() => setAnimateOut(true), OPENING_TIMINGS.animateOutAtMs),
-        window.setTimeout(() => setShowContent(true), OPENING_TIMINGS.showContentAtMs),
-        window.setTimeout(() => setLoading(false), OPENING_TIMINGS.hideLoaderAtMs),
-      ]
-    }
-
-    if (document.readyState === 'complete') {
-      startLoader()
-    } else {
-      window.addEventListener('load', startLoader, { once: true })
-    }
+    const exitTimer = window.setTimeout(() => setAnimateOut(true), OPENING_TIMINGS.animateOutAtMs)
+    const revealTimer = window.setTimeout(() => {
+      setShowContent(true)
+      setLoading(false)
+    }, OPENING_TIMINGS.showContentAtMs)
 
     return () => {
-      window.removeEventListener('load', startLoader)
-      timers.forEach((timer) => window.clearTimeout(timer))
+      window.clearTimeout(exitTimer)
+      window.clearTimeout(revealTimer)
     }
   }, [])
 
@@ -58,6 +45,7 @@ const App = () => {
     <>
       {loading && <OpeningAnimation animateOut={animateOut} />}
       {showContent && <RouterProvider router={router} />}
+      <BirthdayMusic showControl={loading} />
     </>
   )
 }
