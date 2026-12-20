@@ -48,7 +48,7 @@ const Home = () => {
         </article>
 
         <figure className="birthday-polaroid">
-          <PhotoPlaceholder className="birthday-polaroid__photo" label={`Add ${person.name}’s photo here`} />
+          <img className="birthday-polaroid__photo" src="/homepage.jpg" alt={`${person.name} birthday photo`} />
           <figcaption>the birthday girl <UiIcon name="flower" size={14} /></figcaption>
           <span className="polaroid-sticker" aria-hidden="true">cutie!</span>
         </figure>
@@ -57,7 +57,7 @@ const Home = () => {
           <span>our little<br />memory book</span>
           <span className="floating-scrapbook__arrow" aria-hidden="true"><UiIcon name="arrowUpRight" size={14} /></span>
         </Link>
-        <span className="stage-signoff">made with love, from all of us</span>
+        <span className="stage-signoff">made with love, sam</span>
       </section>
 
       <section className="keepsake-section" aria-labelledby="keepsake-title">
@@ -88,7 +88,6 @@ const Home = () => {
         <Link className="full-scrapbook-link" to="/scrapbook">There’s more in the scrapbook <UiIcon name="arrowUpRight" size={14} /></Link>
       </section>
 
-      <footer className="birthday-footer"><UiIcon name="flower" size={15} /> Just for Shanna <UiIcon name="heart" size={13} /></footer>
     </main>
   )
 }

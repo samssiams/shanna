@@ -306,7 +306,6 @@ const Scrapbook = () => {
         <Link className="scrapbook-back" to="/">
           <UiIcon name="arrowLeft" size={15} /> Back home
         </Link>
-        <span className="scrapbook-bar__note">For {person.name} · {person.birthday}</span>
       </div>
 
       <header className="scrapbook-hero">

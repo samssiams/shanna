@@ -1,6 +1,15 @@
 {
   "headers": [
     {
+      "source": "/music_hbd.mp3",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "audio/mpeg"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

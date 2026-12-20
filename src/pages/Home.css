@@ -72,9 +72,10 @@
 .keepsake-button:focus-visible,.wish-button:focus-visible,.floating-scrapbook:focus-visible { outline:3px solid #a998d7; outline-offset:4px; }
 .keepsake-button--pink { background:#f06f91; box-shadow:0 4px 0 #d85779; }
 .keepsake-button--lilac { border-color:#decff1; background:#f2ebff; color:#604b79; box-shadow:0 4px 0 #d9caef; }
-.wish-button { position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px; margin-top:13px; padding:5px 10px; border:0; background:transparent; color:#a05d78; cursor:pointer; font-family:Sriracha,cursive; font-size:.79rem; transition:transform .2s ease,color .2s ease; }
-.wish-button:hover { color:#e15e82; transform:rotate(-2deg) scale(1.04); }
-.wish-button > span { color:#efb747; }
+.birthday-home .wish-button { position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px; margin:13px 0 12px; padding:11px 23px; border:0; border-radius:999px; background:#f06f91; color:#fff; box-shadow:4px 5px 0 #55464b; cursor:pointer; font-family:Sriracha,cursive; font-size:.84rem; transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,filter .25s ease; }
+.birthday-home .wish-button:hover { color:#fff; transform:translateY(-5px) rotate(-2deg) scale(1.04); box-shadow:5px 10px 0 #55464b,0 14px 24px rgba(105,76,89,.2); filter:saturate(1.12); }
+.birthday-home .wish-button:active { transform:translateY(1px) scale(.98); box-shadow:2px 3px 0 #55464b; }
+.birthday-home .wish-button > span { color:#ffe27b; }
 .birthday-surprise { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .25s ease; }
 .birthday-surprise p { overflow:hidden; max-width:430px; margin:0 auto; color:#9b6077; font-family:"Dancing Script",cursive; font-size:1.28rem; line-height:1.35; }
 .birthday-surprise.is-open { grid-template-rows:1fr; opacity:1; }
@@ -85,7 +86,7 @@
 .photo-placeholder { display:flex; min-height:180px; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:2px dashed #e7a8bb; border-radius:12px; background:linear-gradient(145deg,#fffaf5,#ffe2e6); color:#986b7a; text-align:center; font-family:Sriracha,cursive; font-size:.78rem; }
 .photo-placeholder__icon { display:grid; width:37px; height:37px; place-items:center; border:1px solid #e4a0b5; border-radius:50%; background:#fff8f5; color:#e56c8e; font-family:Inter,sans-serif; font-size:1.4rem; font-weight:400; transition:transform .3s ease; }
 .photo-placeholder:hover .photo-placeholder__icon { transform:rotate(90deg) scale(1.1); }
-.birthday-polaroid__photo { min-height:200px; border-radius:5px; }
+.birthday-polaroid__photo { display:block; width:100%; height:200px; border-radius:5px; object-fit:cover; }
 .birthday-polaroid figcaption { padding-top:8px; color:#916780; font-family:"Dancing Script",cursive; font-size:1.17rem; text-align:center; }
 .polaroid-sticker { position:absolute; top:-14px; right:-19px; display:grid; width:55px; height:55px; place-items:center; border:2px solid #fff; border-radius:50%; background:#ffe19d; color:#8a5d49; font-family:Sriracha,cursive; font-size:.68rem; transform:rotate(12deg); transition:transform .3s ease; }
 .birthday-polaroid:hover .polaroid-sticker { transform:rotate(0) scale(1.12); }

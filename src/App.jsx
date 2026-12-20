@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './LoveLetter.css'
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router'
 import Layout from './layout/Layout'
@@ -28,27 +28,60 @@ const App = () => {
   const [loading, setLoading] = useState(true)
   const [showContent, setShowContent] = useState(false)
   const [animateOut, setAnimateOut] = useState(false)
+  const [loadingElapsedMs, setLoadingElapsedMs] = useState(0)
+  const [loadingCycle, setLoadingCycle] = useState(0)
+  const [songRestartToken, setSongRestartToken] = useState(0)
+  const introStartedAt = useRef(0)
 
   useEffect(() => {
     if (!introStarted) return undefined
 
-    const exitTimer = window.setTimeout(() => setAnimateOut(true), OPENING_TIMINGS.animateOutAtMs)
-    const revealTimer = window.setTimeout(() => {
-      setShowContent(true)
-      setLoading(false)
-    }, OPENING_TIMINGS.showContentAtMs)
+    let frameId
+    const updateLoading = (now) => {
+      const elapsed = Math.min(now - introStartedAt.current, OPENING_TIMINGS.showContentAtMs)
+      setLoadingElapsedMs(Math.round(elapsed))
+      setAnimateOut(elapsed >= OPENING_TIMINGS.animateOutAtMs)
+
+      if (elapsed >= OPENING_TIMINGS.showContentAtMs) {
+        setShowContent(true)
+        setLoading(false)
+        return
+      }
+
+      frameId = window.requestAnimationFrame(updateLoading)
+    }
+
+    frameId = window.requestAnimationFrame(updateLoading)
 
     return () => {
-      window.clearTimeout(exitTimer)
-      window.clearTimeout(revealTimer)
+      window.cancelAnimationFrame(frameId)
     }
   }, [introStarted])
 
+  const startIntro = () => {
+    introStartedAt.current = window.performance.now()
+    setLoadingElapsedMs(0)
+    setIntroStarted(true)
+  }
+
+  const seekLoading = (value) => {
+    const elapsed = Math.min(Math.max(Number(value), 0), OPENING_TIMINGS.showContentAtMs)
+    introStartedAt.current = window.performance.now() - elapsed
+    setLoadingElapsedMs(elapsed)
+    if (elapsed === 0) {
+      setLoadingCycle((cycle) => cycle + 1)
+      setSongRestartToken((token) => token + 1)
+    }
+    setAnimateOut(elapsed >= OPENING_TIMINGS.animateOutAtMs)
+    setLoading(true)
+    setShowContent(false)
+  }
+
   return (
     <>
-      {loading && <OpeningAnimation started={introStarted} animateOut={animateOut} />}
+      {loading && <OpeningAnimation key={loadingCycle} started={introStarted} animateOut={animateOut} elapsedMs={loadingElapsedMs} onSeek={seekLoading} />}
       {showContent && <RouterProvider router={router} />}
-      <BirthdayMusic showControl={loading} introStarted={introStarted} onStart={() => setIntroStarted(true)} />
+      <BirthdayMusic showControl={loading} introStarted={introStarted} onStart={startIntro} restartToken={songRestartToken} />
     </>
   )
 }
