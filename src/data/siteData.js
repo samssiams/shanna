@@ -108,15 +108,15 @@ export const memories = [
   {
     title: 'Your happiest smile',
     date: 'A smile worth celebrating',
-    caption: 'Your smile makes every moment brighter. I hope today gives you a hundred reasons to share it.',
+    caption: 'Your smile makes every moment brighter. I hope that today it gives you reasons to share it.',
     image: '/home 2.jpg',
     imageAlt: 'Birthday memory, home 2',
     imageFit: 'cover',
   },
   {
-    title: 'Your biggest laugh',
+    title: 'Your loveliest look',
     date: 'Joy looks lovely on you',
-    caption: 'Your laugh brings so much happiness with it. May your birthday be every bit as joyful as you make life for everyone around you.',
+    caption: 'Your laugh brings so much happiness with it. I hope this day becomes a bit as joyful as you make life for everyone around you.',
     image: '/home 1.jpg',
     imageAlt: 'Birthday memory, home 1',
     imageFit: 'cover',
@@ -124,7 +124,7 @@ export const memories = [
   {
     title: 'One of a kind',
     date: 'Today is all yours',
-    caption: 'Your kindness, sparkle, and one of a kind way of being make the world brighter. Today, all that love is for you.',
+    caption: 'Your kindness is one of a kind ways of being make the world brighter. Today, all that love is for you.',
     image: '/home 3.jpg',
     imageAlt: 'Birthday memory, home 3',
     imageFit: 'cover',
@@ -133,25 +133,25 @@ export const memories = [
     title: 'Flowers for you',
     date: 'Just because',
     caption: 'A tiny bouquet for the girl who makes absolutely everything bloom.',
-    image: null,
-    imageAlt: 'Photo placeholder',
-    imageFit: 'contain',
+    image: '/scrap 1.jpg',
+    imageAlt: 'Scrapbook memory, scrap 1',
+    imageFit: 'cover',
   },
   {
     title: 'The little things',
     date: 'Kept on purpose',
-    caption: 'Songs, screenshots, inside jokes, and moments I kept because they were ours.',
-    image: null,
-    imageAlt: 'Photo placeholder',
+    caption: 'Our hands held together, a little moment that says so much about the love we share.',
+    image: '/scrap 2.jpg',
+    imageAlt: 'Scrapbook memory, scrap 2',
     imageFit: 'cover',
   },
   {
     title: 'Your main character era',
     date: `Turning ${person.age}`,
-    caption: 'Glasses on, peace sign up, absolutely unstoppable. The world is yours.',
-    image: null,
-    imageAlt: 'Photo placeholder',
-    imageFit: 'contain',
+    caption: 'You look so effortlessly beautiful here. I could admire this picture of you forever.',
+    image: '/scrap 3.jpg',
+    imageAlt: 'Scrapbook memory, scrap 3',
+    imageFit: 'cover',
   },
 ];
 
@@ -161,29 +161,29 @@ export const memories = [
 
 export const timeline = [
   {
-    date: 'Day one',
-    title: 'The first hello',
-    text: 'One message. No idea that it would become the start of something I would want to remember forever.',
+    date: 'Every time you smile',
+    title: 'That smile',
+    text: 'Your smile gets me every time. I can be having a long day, then see you smile and feel a little better straight away.',
   },
   {
-    date: 'Soon after',
-    title: 'The first real laugh',
-    text: 'The kind of laugh that makes you forget what you were worried about. I knew I wanted more of that sound.',
+    date: 'The best sound',
+    title: 'Your laugh',
+    text: 'I love hearing you laugh, especially when something silly catches you off guard. It always makes me smile too.',
   },
   {
-    date: 'Somewhere in between',
-    title: 'The late night calls',
-    text: 'Sleepy voices, silly stories, and promises to talk tomorrow. Somehow, midnight became my favourite time zone.',
+    date: 'Just being you',
+    title: 'All your little things',
+    text: 'Your stories, your expressions, and the way you get excited about little things. I love all those bits that make you you.',
   },
   {
-    date: 'A favourite chapter',
-    title: 'The first “I love you”',
-    text: 'Three little words that made the whole world feel quieter, warmer, and a lot more like home.',
+    date: 'More than you know',
+    title: 'Your big heart',
+    text: 'You care so much about the people around you. I hope today you get some of that care and kindness back.',
   },
   {
-    date: person.birthday,
-    title: 'Today is your birthday',
-    text: 'And here we are: celebrating you, the person who made all of these little moments add up to something beautiful.',
+    date: '',
+    title: 'Today is all about you',
+    text: 'I’m glad I get to celebrate you today. You make the people around you feel cared for, and you deserve to feel that love right back. I hope you laugh a lot, eat something good, and get spoiled a little. Happy birthday, babe.',
     highlight: true,
   },
 ];
@@ -195,7 +195,7 @@ export const timeline = [
 export const reasons = [
   {
     front: 'Your smile',
-    back: 'It arrives before you even say a word — and somehow fixes the whole day.',
+    back: 'Your eyes closes when you smile, somehow its comforing at some point.',
   },
   {
     front: 'Your laugh',
@@ -207,7 +207,7 @@ export const reasons = [
   },
   {
     front: 'Your strength',
-    back: 'You keep going, keep growing, keep becoming — and you make it look beautiful.',
+    back: 'You keep going, keep growing and you make it look beautiful.',
   },
   {
     front: 'Your presence',
@@ -236,8 +236,8 @@ export const wishes = [
 
 export const scrapbook = {
   title: 'Our Scrapbook',
-  coverImage: null,
+  coverImage: '/scrapbook.jpg',
   intro:
-    'Some people are made of moments. This is a handful of mine with you — the memories, the tiny milestones, the wishes, and the stickers I could not resist.',
+    'Our story is made of little moments, big feelings, and memories we will always keep close. Here are some of my favorites.',
   footer: 'Made with love, a little bit of code, and far too many stickers.',
 };

@@ -27,17 +27,15 @@ const TIMELINE_STICKERS = [
 ]
 
 const MEMORY_ROTATIONS = [-3, 2.4, -1.6, 3, -2.2, 1.8]
-const STICKER_ROTATIONS = [-6, 4, -3, 6, -5, 3, -2, 5]
+const STICKER_ROTATIONS = [-6, 4, -3, 6, -5, 3]
 
 const STICKER_WALL = [
-  { image: null, caption: 'A favorite photo' },
-  { image: null, caption: 'A little keepsake' },
-  { image: null, caption: 'A moment to remember' },
-  { image: null, caption: 'Something that makes you smile' },
-  { image: null, caption: 'A day worth keeping' },
-  { image: null, caption: 'One for the memory book' },
-  { image: null, caption: 'A favorite place' },
-  { image: null, caption: 'A tiny piece of your story' },
+  { image: '/homepage.jpg', caption: 'A favorite photo' },
+  { image: '/ads 1.jpg', caption: 'A little keepsake' },
+  { image: '/ads 2.jpg', caption: 'A memeable one' },
+  { image: '/ads 3.jpg', caption: 'Eyes thats scares me, sometimes' },
+  { image: '/ads 4.jpg', caption: 'Classic car shots' },
+  { image: '/home 1.jpg', caption: 'One for the memory book' },
 ]
 
 const NAV_ITEMS = [
@@ -55,9 +53,9 @@ const SECTIONS = {
     subtitle: 'Pinned crooked on purpose, because perfect is boring.',
   },
   timeline: {
-    kicker: '02 — How we got here',
-    title: 'A timeline of little miracles',
-    subtitle: 'One line, a thousand tiny moments that led to today.',
+    kicker: '02 — All about you',
+    title: 'All the little things I love about you',
+    subtitle: 'Your smile, your laugh, and all the little things that make you you.',
   },
   reasons: {
     kicker: '03 — The why',
@@ -75,7 +73,7 @@ const SECTIONS = {
   stickers: {
     kicker: '05 — The sticker wall',
     title: 'A few more things I saved for you',
-    subtitle: 'Flowers, stars, butterflies, and two cats who clearly know what love is.',
+    subtitle: '',
   },
 }
 
@@ -129,7 +127,7 @@ const SectionHeading = ({ id, kicker, title, subtitle }) => (
   <header className="scrapbook-heading" data-reveal>
     <p className="scrapbook-kicker">{kicker}</p>
     <h2 id={id}>{title}</h2>
-    <p className="scrapbook-subtitle">{subtitle}</p>
+    {subtitle && <p className="scrapbook-subtitle">{subtitle}</p>}
   </header>
 )
 
@@ -310,9 +308,9 @@ const Scrapbook = () => {
 
       <header className="scrapbook-hero">
         <div className="scrapbook-hero__copy">
-          <p className="scrapbook-eyebrow">A little archive of us</p>
+          <p className="scrapbook-eyebrow">A little archives</p>
           <h1 className="scrapbook-title">
-            <span>Our</span>
+            <span>Personal</span>
             <em>Scrapbook</em>
             <svg className="scrapbook-title__underline" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true">
               <path d="M4 17C88 5 176 25 416 10" pathLength="1" />
@@ -339,7 +337,6 @@ const Scrapbook = () => {
               <small>Your favorite picture of Shanna</small>
             </div>
           )}
-          <span className="hero-scribble" aria-hidden="true">for you, always</span>
         </div>
       </header>
 
@@ -405,7 +402,7 @@ const Scrapbook = () => {
                   </svg>
                 </span>
                 <div className="timeline-card">
-                  <span className="timeline-date">{item.date}</span>
+                  {item.date && <span className="timeline-date">{item.date}</span>}
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </div>
