@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import UiIcon from './UiIcon'
 import { littleLetter, person } from '../data/siteData'
 import '../SmallLetter.css'
 
@@ -111,7 +112,7 @@ const SmallLetter = () => {
             onClick={closeLetter}
             aria-label={`Close the little letter for ${person.name}`}
           >
-            ×
+            <UiIcon name="close" size={17} />
           </button>
         )}
 

@@ -62,10 +62,10 @@ export const littleLetter = {
 export const bigLetter = {
   coverTo: `Dear ${person.name}`,
   coverTitle: 'Happy Birthday!',
-  coverSubtitle: 'A purrfect message just for you... 💌',
+  coverSubtitle: 'A purrfect message made just for you',
   heading: 'To You!',
   paragraphs: [
-    `Happy Birthday, ${person.name} ❤️`,
+    `Happy Birthday, ${person.name}!`,
     'From the moment we met, something in my life shifted — like the universe quietly guiding me toward someone meant for me. You brought warmth into the parts of me I didn’t even know were cold, and you expanded my days with a dimension I can only call my own.',
     'On your birthday, I just want you to know this: I want you with me in every chapter, every storm, every sunshine, every tomorrow. No matter what comes, I’ll be on your side — always. I’ll choose you, protect you, stand with you, and love you in ways that remind you you’re never alone.',
     'You’re not just another year older today… you’re the reason my life feels softer, brighter, and endlessly worth living. Happy Birthday.',

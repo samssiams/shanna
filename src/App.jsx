@@ -24,11 +24,14 @@ const router = createBrowserRouter(createRoutesFromElements(
 ))
 
 const App = () => {
+  const [introStarted, setIntroStarted] = useState(false)
   const [loading, setLoading] = useState(true)
   const [showContent, setShowContent] = useState(false)
   const [animateOut, setAnimateOut] = useState(false)
 
   useEffect(() => {
+    if (!introStarted) return undefined
+
     const exitTimer = window.setTimeout(() => setAnimateOut(true), OPENING_TIMINGS.animateOutAtMs)
     const revealTimer = window.setTimeout(() => {
       setShowContent(true)
@@ -39,13 +42,13 @@ const App = () => {
       window.clearTimeout(exitTimer)
       window.clearTimeout(revealTimer)
     }
-  }, [])
+  }, [introStarted])
 
   return (
     <>
-      {loading && <OpeningAnimation animateOut={animateOut} />}
+      {loading && <OpeningAnimation started={introStarted} animateOut={animateOut} />}
       {showContent && <RouterProvider router={router} />}
-      <BirthdayMusic showControl={loading} />
+      <BirthdayMusic showControl={loading} introStarted={introStarted} onStart={() => setIntroStarted(true)} />
     </>
   )
 }

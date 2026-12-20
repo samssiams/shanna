@@ -5,7 +5,7 @@
 .love-note-back:focus-visible,.love-envelope__seal:focus-visible,.love-note-letter button:focus-visible { outline:3px solid #a998d7; outline-offset:4px; }
 .love-note-content { position:relative; z-index:1; width:min(780px,100%); text-align:center; }
 .love-note-kicker { position:relative; z-index:2; display:table; margin:0 auto 8px; color:#a05d78; font-family:Sriracha,cursive; font-size:1rem; }
-.love-note-kicker::before,.love-note-kicker::after { content:"✿"; padding:0 10px; color:#ee9bb1; }
+.love-note-kicker > svg { margin:0 9px; color:#ee9bb1; }
 .love-note-scene { position:relative; width:min(680px,100%); height:510px; margin:auto; perspective:1200px; }
 .love-envelope { position:absolute; right:0; bottom:20px; left:0; width:min(440px,84vw); height:270px; margin:auto; overflow:visible; border:1px solid #e9afc0; border-radius:14px; background:linear-gradient(145deg,#f9cbd6,#f4b7c8); box-shadow:0 12px 0 rgba(226,157,179,.17),0 28px 55px rgba(139,88,110,.16); }
 .love-envelope__inside { position:absolute; inset:12px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:27px; border:1px dashed rgba(185,110,138,.3); border-radius:9px; background:#fff1ef; color:#a05d78; font-family:Sriracha,cursive; }

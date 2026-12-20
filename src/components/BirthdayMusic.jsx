@@ -1,32 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import UiIcon from './UiIcon'
 import './BirthdayMusic.css'
 
-const BirthdayMusic = ({ showControl }) => {
+const BirthdayMusic = ({ showControl, introStarted, onStart }) => {
   const audioRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [needsTap, setNeedsTap] = useState(false)
-
-  useEffect(() => {
-    const audio = audioRef.current
-    let mounted = true
-    audio.volume = 0.65
-    const playRequest = audio.play()
-
-    if (playRequest) {
-      playRequest
-        .then(() => {
-          if (mounted) setIsPlaying(true)
-        })
-        .catch(() => {
-          if (mounted) setNeedsTap(true)
-        })
-    }
-
-    return () => {
-      mounted = false
-      audio.pause()
-    }
-  }, [])
 
   const toggleMusic = async () => {
     const audio = audioRef.current
@@ -37,9 +16,11 @@ const BirthdayMusic = ({ showControl }) => {
     }
 
     try {
+      audio.volume = 0.65
       await audio.play()
       setIsPlaying(true)
       setNeedsTap(false)
+      if (!introStarted) onStart()
     } catch {
       setNeedsTap(true)
     }
@@ -48,12 +29,12 @@ const BirthdayMusic = ({ showControl }) => {
   return (
     <>
       <audio ref={audioRef} src="/music_hbd.mpeg" preload="auto" loop />
-      {(showControl || needsTap) && (
-        <div className={`birthday-music${showControl ? ' birthday-music--intro' : ''}`}>
-          <button type="button" onClick={toggleMusic} aria-pressed={isPlaying} aria-label={isPlaying ? 'Pause the birthday song' : 'Play the birthday song'}>
-            <span className={`birthday-music__record${isPlaying ? ' is-spinning' : ''}`} aria-hidden="true">♫</span>
-            <span>{isPlaying ? 'Our song is playing' : 'Tap to play our song'}</span>
-            <span className="birthday-music__toggle" aria-hidden="true">{isPlaying ? 'Ⅱ' : '▶'}</span>
+      {showControl && (
+        <div className="birthday-music birthday-music--intro">
+          <button type="button" onClick={toggleMusic} aria-pressed={isPlaying} aria-label={isPlaying ? 'Pause the birthday song' : 'Play the birthday song and start the intro'}>
+            <span className={`birthday-music__record${isPlaying ? ' is-spinning' : ''}`} aria-hidden="true"><UiIcon name="music" size={13} /></span>
+            <span>{isPlaying ? 'Our song is playing' : needsTap ? 'Tap to try again' : 'Play the song and start'}</span>
+            <span className="birthday-music__toggle" aria-hidden="true"><UiIcon name={isPlaying ? 'pause' : 'play'} size={11} /></span>
           </button>
         </div>
       )}

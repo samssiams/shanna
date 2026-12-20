@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import UiIcon from '../components/UiIcon'
 import { memories, person, reasons, scrapbook, timeline, wishes } from '../data/siteData'
 import '../Scrapbook.css'
 
@@ -303,7 +304,7 @@ const Scrapbook = () => {
 
       <div className="scrapbook-bar">
         <Link className="scrapbook-back" to="/">
-          <span aria-hidden="true">←</span> Back home
+          <UiIcon name="arrowLeft" size={15} /> Back home
         </Link>
         <span className="scrapbook-bar__note">For {person.name} · {person.birthday}</span>
       </div>
@@ -334,7 +335,7 @@ const Scrapbook = () => {
             <img className="scrapbook-cover-image" src={scrapbook.coverImage} alt={`A favorite photo of ${person.name}`} />
           ) : (
             <div className="scrapbook-image-placeholder" role="img" aria-label="Add a scrapbook cover photo here">
-              <span aria-hidden="true">＋</span>
+              <span aria-hidden="true"><UiIcon name="plus" size={19} /></span>
               <strong>Add a cover photo</strong>
               <small>Your favorite picture of Shanna</small>
             </div>
@@ -365,7 +366,7 @@ const Scrapbook = () => {
                     <img src={memory.image} alt={memory.imageAlt} style={{ objectFit: memory.imageFit }} loading="lazy" />
                   ) : (
                     <div className="scrapbook-image-placeholder" role="img" aria-label={`Add a photo for ${memory.title}`}>
-                      <span aria-hidden="true">＋</span>
+                      <span aria-hidden="true"><UiIcon name="plus" size={19} /></span>
                       <strong>Add photo</strong>
                       <small>{memory.title}</small>
                     </div>
@@ -511,7 +512,7 @@ const Scrapbook = () => {
                 <img src={sticker.image} alt={sticker.caption} loading="lazy" />
               ) : (
                 <div className="scrapbook-image-placeholder scrapbook-image-placeholder--small" role="img" aria-label={`Add image: ${sticker.caption}`}>
-                  <span aria-hidden="true">＋</span>
+                  <span aria-hidden="true"><UiIcon name="plus" size={19} /></span>
                   <strong>Add image</strong>
                 </div>
               )}
@@ -523,7 +524,7 @@ const Scrapbook = () => {
 
       <footer className="scrapbook-footer">
         <p>{scrapbook.footer}</p>
-        <Link to="/" className="scrapbook-footer__link">Back home <span aria-hidden="true">→</span></Link>
+        <Link to="/" className="scrapbook-footer__link">Back home <UiIcon name="arrowRight" size={15} /></Link>
       </footer>
     </main>
   )

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { GiCrossMark } from 'react-icons/gi'
+import UiIcon from './UiIcon'
 import { bigLetter, person } from '../data/siteData'
 
 const BookCanvas = ({ active, setActive }) => {
@@ -48,7 +48,7 @@ const BookCanvas = ({ active, setActive }) => {
         className="crossAll"
         aria-label="Close letter"
       >
-        <GiCrossMark className="text-white" aria-hidden="true" />
+        <UiIcon name="close" size={17} className="text-white" />
       </button>
 
       <div ref={dropdownRef} className={`boxMail-container duration-500 -translate-y-1/2 ${bookOpen ? 'book-open' : ''} ${active ? 'top-0' : ' top-1/2'}`}>
@@ -97,7 +97,7 @@ const BookCanvas = ({ active, setActive }) => {
 
           <span className="notebook-tape" aria-hidden="true" />
           <span className="notebook-label" aria-hidden="true">
-            MADE WITH LOVE ♥
+            MADE WITH LOVE <UiIcon name="heart" size={13} />
           </span>
 
           <svg className="deco-shape top-right-star" viewBox="0 0 100 100" aria-hidden="true">
